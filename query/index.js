@@ -1,15 +1,16 @@
+import puppeteer from 'puppeteer';
 import { query } from './javdb.js'
 
 /**
  * query single code info
  * @param {string} code
  */
-export const querySingle = (code, way) => {
+export const querySingle = (page, code, way) => {
   switch (way) {
     case 'javdb':
-      return query(code)
+      return query(page, code)
     default:
-      return query(code)
+      return query(page, code)
   }
 }
 
@@ -17,10 +18,18 @@ export const querySingle = (code, way) => {
  * batch query code filelist
  * @param {import('../traverse.js').ScrapeTarget} fileList
  */
-export const batchQuery = (fileList, way = 'javdb') => {
-  const result = fileList.map(file => {
+export const batchQuery = async (fileList, way = 'javdb') => {
+  const result = []
+  console.log('[query] starting puppeteer...')
+  const browser = await puppeteer.launch({
+    headless: 'new',
+  });
+  const page = await browser.newPage();
+  for (const file of fileList) {
     const { code } = file
-    return querySingle(code, way)
-  })
+    const rawHTML = await querySingle(page, code, way)
+    result.push(rawHTML)
+  }
+  browser.close()
   return result
 }
