@@ -5,6 +5,7 @@
 // 2. analyze the result, get detail page url
 // 3. visit the detail page, get the info
 import { request } from '../request.js'
+import { parseSearchPageHTML } from '../parser/javdb.js'
 
 const example = `<!DOCTYPE html>
 <html class="has-navbar-fixed-top has-navbar-fixed-bottom">
@@ -525,8 +526,9 @@ const getSearchPageRawHTML = async (page, url) => {
  */
 export const query = async (page, code) => {
   const searchURL = getSearchURLFromCode(code)
-  // const rawHTML = example
-  const rawHTML = await getSearchPageRawHTML(page, searchURL)
-  console.log('rawHTML', rawHTML)
+  const rawHTML = example
+  // const rawHTML = await getSearchPageRawHTML(page, searchURL)
+  // console.log('rawHTML', rawHTML)
+  const url = parseSearchPageHTML(rawHTML)
 }
 
