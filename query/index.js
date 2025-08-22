@@ -22,7 +22,7 @@ export const batchQuery = async (fileList, way = 'javdb') => {
   const result = []
   console.log('[query] starting puppeteer...')
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: false,
   });
   const page = await browser.newPage();
   for (const file of fileList) {

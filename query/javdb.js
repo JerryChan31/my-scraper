@@ -492,6 +492,7 @@ const example = `<!DOCTYPE html>
   </html>
 `
 
+const javDBDomain = 'https://javdb.com'
 /**
  * @param {string} code 
  * @returns 
@@ -529,6 +530,8 @@ export const query = async (page, code) => {
   const rawHTML = example
   // const rawHTML = await getSearchPageRawHTML(page, searchURL)
   // console.log('rawHTML', rawHTML)
-  const url = parseSearchPageHTML(rawHTML)
+  const url = parseSearchPageHTML(rawHTML, code)
+  const detailURL = `${javDBDomain}${url}`
+  console.log('detailURL', detailURL)
 }
 
